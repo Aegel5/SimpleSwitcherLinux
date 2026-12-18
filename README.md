@@ -51,22 +51,28 @@ The configuration file contains the following parameters:
 > [!NOTE]
 > Currently, **only KDE is supported natively** via D-Bus. For any other Desktop Manager (DM), you must provide the `fallback_*` values.
 
-| Parameter | Type | Description |
+
+| Parameter | Default | Description |
 | :--- | :--- | :--- |
-| `user_id` | Integer | The ID of the current user (run `id -u` to find it). It is used to locate the D-Bus socket. Default is `1000`. |
-| `fallback_layouts_list` | Array | A list of keyboard layouts to switch between, for example: `["us", "ru"]`. This list is ignored if layout data is successfully retrieved via D-Bus. |
-| `fallback_emulate_switch` | String | The hotkey combo sent to the system if the layout cannot be switched via D-Bus, for example: `"Alt+Shift"`. |
+| `user_id` | `1000` | The ID of the current user (run `id -u` to find it). It is used to locate the D-Bus socket. |
+| `fallback_layouts_list` | `["us", "ru"]` | A list of keyboard layouts to switch between. This list is ignored if layout data is successfully retrieved via D-Bus. |
+| `fallback_emulate_switch` | `"Alt+Shift"` | The hotkey combo sent to the system if the layout cannot be switched via D-Bus. |
+
 
 ## 🔄 Switching Settings
 
 > [!TIP]
 > For detailed implementation details and advanced options, please refer directly to the [`setting.h`](setting.h) source file.
 
-* `hk_last_word` (String/Key): Hotkey to convert the **last typed word**.
-* `hk_several_words` (String/Key): Hotkey to convert the **last few words**.
-* `hk_all_text` (String/Key): Hotkey to convert the **entire text buffer**.
-* `words_separate_mode` (Integer/Enum): Defines the mode for **word separation** (e.g., how spaces, punctuation, or special characters split words).
-* `treat_as_letter` (String/Array): A set of additional symbols or characters that should be **treated as letters** rather than word separators.
+
+| Parameter | Default | Description |
+| :--- | :--- | :--- |
+| `hk_last_word` | `"Capslock"` | Hotkey to convert the **last typed word**. |
+| `hk_several_words` | `"Shift + Capslock"` | Hotkey to convert the **last few words**. |
+| `hk_all_text` | `"Ctrl + Capslock"` | Hotkey to convert the **entire text buffer**. |
+| `words_separate_mode` | `"separate_symbols"` | Defines the mode for **word separation** (e.g., how spaces, punctuation, or special characters split words). |
+| `treat_as_letter` | `"-_"` | A set of additional symbols or characters that should be **treated as letters** rather than word separators. |
+
 
 ## 🎮 Running and Management
 
