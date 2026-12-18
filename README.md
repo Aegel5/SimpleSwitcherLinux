@@ -55,8 +55,8 @@ The configuration file contains the following parameters:
 | Parameter | Default | Description |
 | :--- | :--- | :--- |
 | `user_id` | `1000` | The ID of the current user (run `id -u` to find it). It is used to locate the D-Bus socket. |
-| `fallback_layouts_list` | `["us", "ru"]` | A list of keyboard layouts to switch between. This list is ignored if layout data is successfully retrieved via D-Bus. |
-| `fallback_emulate_switch` | `"Alt+Shift"` | The hotkey combo sent to the system if the layout cannot be switched via D-Bus. |
+| `fallback_layouts_list` | `["us", "ru"]` | A list of keyboard layouts to switch between. This setting is ignored if layout data is successfully retrieved via D-Bus. |
+| `fallback_emulate_switch` | `"Alt+Shift"` | The hotkey combo sent to the system. This setting is ignored if layout data is successfully retrieved via D-Bus. |
 
 
 ## 🔄 Switching Settings
