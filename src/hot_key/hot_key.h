@@ -1,7 +1,8 @@
 #pragma once
 
 class HotKey {
-    vector<ScanCode> codes;
+    static constexpr size_t MAX_HOTKEY_SIZE = 16;
+    vector<ScanCode> codes; // todo -> use fastvectorrealloc with 8 inline
     bool m_isUp = false;
     bool m_compareAllowSides = false;
     static inline bool Compare(ScanCode c1, ScanCode c2, bool allowSides) {
@@ -83,7 +84,7 @@ class HotKey {
         if (!Compare(codes.back(), subset.codes.back(), allowSides))
             return false;
 
-        constexpr size_t MAX_HOTKEY_SIZE = 16;
+
         if (codes.size() > MAX_HOTKEY_SIZE)
             return false;
 
@@ -144,7 +145,6 @@ class HotKey {
 
         // Массив флагов на стеке, чтобы помнить, какие клавиши из other уже "заняты"
         // Задаем лимит, например, 32 клавиши (для хоткеев этого более чем достаточно)
-        constexpr size_t MAX_HOTKEY_SIZE = 16;
 
         // Если клавиш больше лимита, можно временно упасть в false или увеличить константу
         if (codes.size() > MAX_HOTKEY_SIZE)
