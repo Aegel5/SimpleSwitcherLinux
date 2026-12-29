@@ -21,10 +21,18 @@ git clone https://github.com/Aegel5/SimpleSwitcherLinux
 ```
 
 ### Compilation
+
+#### Requirements
+* **Compiler & Build System:** `GCC` (with C++20/23 support), `CMake`, and `pkg-config`
+* **System Libraries:** `libxkbcommon` and `libsystemd` development headers (`libxkbcommon-dev`, `libsystemd-dev` on Debian/Ubuntu)
+* **Network:** Active internet connection (required during configuration to fetch `glaze`)
+
+#### Build
 Run the release build script:
 ```bash
 ./build_release.sh
 ```
+
 
 ---
 
