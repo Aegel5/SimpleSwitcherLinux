@@ -26,17 +26,18 @@ bool ProcessEvent(ScanCode code, bool is_down) {
     if (is_down) {
         prev = hk_current;
         hk_current.Add(code);        
-        if (hk_current.Compare(g_settings->hk_last_word)) {
+        // use Contains not strict compare for quick typing support (as on Windows)        
+        if (hk_current.Contains(g_settings->hk_last_word)) { 
             clear_state();
             words_engine::DoRevert(RevertType::last_word);
             return true;
         }
-        else if (hk_current.Compare(g_settings->hk_several_words)) {
+        else if (hk_current.Contains(g_settings->hk_several_words)) {
             clear_state();
             words_engine::DoRevert(RevertType::several_words);
             return true;
         }
-        else if (hk_current.Compare(g_settings->hk_all_text)) {
+        else if (hk_current.Contains(g_settings->hk_all_text)) {
             clear_state();
             words_engine::DoRevert(RevertType::all);
             return true;
